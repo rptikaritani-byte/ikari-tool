@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 外部への通信を一切禁止（入力内容はこの端末の中だけで計算されます） -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b5394">
+  <title>仕入れ判断ツール｜550円せどりのイカリ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <p class="header-sub">550円せどりのイカリ 公式LINE登録者さま専用</p>
+    <h1 class="header-title">⚓ 仕入れ判断ツール</h1>
+    <p class="header-lead">金額を入れて、5つのチェックに答えるだけ。<br>仕入れるかどうかの目安がすぐわかります。</p>
+  </header>
+
+  <main class="container">
+    <form id="tool" novalidate autocomplete="off" onsubmit="return false;">
+
+      <!-- STEP1 金額 -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">STEP 1</span>金額を入力</h2>
+
+        <div class="field">
+          <label for="cost">仕入れ価格（税込）</label>
+          <div class="input-yen">
+            <input type="number" id="cost" inputmode="numeric" min="0" step="1" value="550" data-default="550">
+            <span>円</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="price">予想販売価格</label>
+          <div class="input-yen">
+            <input type="number" id="price" inputmode="numeric" min="0" step="1" placeholder="例：2500" data-default="">
+            <span>円</span>
+          </div>
+          <p class="hint">メルカリの「売り切れ」商品の価格を参考に入力しましょう。</p>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="shipping">送料</label>
+            <div class="input-yen">
+              <input type="number" id="shipping" inputmode="numeric" min="0" step="1" placeholder="例：210" data-default="">
+              <span>円</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="packing">梱包費</label>
+            <div class="input-yen">
+              <input type="number" id="packing" inputmode="numeric" min="0" step="1" placeholder="例：50" data-default="">
+              <span>円</span>
+            </div>
+          </div>
+        </div>
+        <p class="hint">送料は発送方法や大きさで変わります。利用する配送サービスの最新料金を確認してください。</p>
+
+        <div class="field">
+          <label for="target">目標利益（この金額以上なら合格）</label>
+          <div class="input-yen">
+            <input type="number" id="target" inputmode="numeric" min="0" step="1" value="500" data-default="500">
+            <span>円</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 利益表示 -->
+      <section class="card profit-card" aria-live="polite">
+        <h2 class="card-title">💰 利益の計算結果</h2>
+        <dl class="breakdown">
+          <div><dt>予想販売価格</dt><dd id="r-price">0円</dd></div>
+          <div><dt>販売手数料（10％）</dt><dd id="r-fee">−0円</dd></div>
+          <div><dt>仕入れ価格</dt><dd id="r-cost">−0円</dd></div>
+          <div><dt>送料</dt><dd id="r-shipping">−0円</dd></div>
+          <div><dt>梱包費</dt><dd id="r-packing">−0円</dd></div>
+        </dl>
+        <div class="profit-total">
+          <span>見込み利益</span>
+          <strong id="r-profit">0円</strong>
+        </div>
+        <div class="profit-sub">
+          <p>利益率（販売価格に対して）：<b id="r-rate">−</b></p>
+          <p>赤字にならない最低販売価格：<b id="r-breakeven">−</b></p>
+        </div>
+      </section>
+
+      <!-- STEP2 チェック -->
+      <section class="card">
+        <h2 class="card-title"><span class="step">STEP 2</span>5項目をチェック</h2>
+        <p class="hint">それぞれ「OK・わからない・NG」から選んでください。「？」を押すと説明が見られます。</p>
+
+        <div id="checks"></div>
+      </section>
+
+      <!-- 判定 -->
+      <section class="card result-card" id="result" aria-live="polite">
+        <h2 class="card-title">📋 判定結果</h2>
+        <div class="verdict verdict-wait" id="verdict">
+          <span class="verdict-icon" id="verdict-icon">✍️</span>
+          <span class="verdict-label" id="verdict-label">入力してください</span>
+        </div>
+        <ul class="reasons" id="reasons"></ul>
+      </section>
+
+      <button type="button" class="btn-reset" id="reset">🔄 入力内容をリセット</button>
+    </form>
+
+    <section class="card notice">
+      <h2 class="card-title">⚠️ ご注意</h2>
+      <ul>
+        <li>このツールの判定は<strong>あくまで目安</strong>です。販売できることや利益が出ることを<strong>保証するものではありません</strong>。</li>
+        <li>販売手数料は10％で計算しています。実際の手数料・送料・販売価格は、ご利用のサービスや時期によって変わる場合があります。</li>
+        <li>最終的な仕入れの判断は、ご自身の責任で行ってください。</li>
+        <li>入力した内容はお使いの端末の中だけで計算され、外部に送信・保存されることはありません。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 550円せどりのイカリ</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
