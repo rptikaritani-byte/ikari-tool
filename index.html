@@ -9,14 +9,14 @@
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b5394">
-  <title>仕入れ判断ツール｜550円せどりのイカリ</title>
+  <title>仕入れ判断ツール｜500円せどりのいかり</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="header">
-    <p class="header-sub">550円せどりのイカリ 公式LINE登録者さま専用</p>
+    <p class="header-sub">500円せどりのいかり 公式LINE登録者さま専用</p>
     <h1 class="header-title">⚓ 仕入れ判断ツール</h1>
-    <p class="header-lead">金額を入れて、5つのチェックに答えるだけ。<br>仕入れるかどうかの目安がすぐわかります。</p>
+    <p class="header-lead">金額を入れて、3つの確認ポイントに答えるだけ。<br>仕入れるかどうかの目安がすぐわかります。</p>
   </header>
 
   <main class="container">
@@ -43,28 +43,21 @@
           <p class="hint">メルカリの「売り切れ」商品の価格を参考に入力しましょう。</p>
         </div>
 
-        <div class="field-row">
-          <div class="field">
-            <label for="shipping">送料</label>
-            <div class="input-yen">
-              <input type="number" id="shipping" inputmode="numeric" min="0" step="1" placeholder="例：210" data-default="">
-              <span>円</span>
-            </div>
+        <div class="field">
+          <span class="field-label" id="shipping-label">送料</span>
+          <div class="choices choices-2" role="radiogroup" aria-labelledby="shipping-label">
+            <input type="radio" name="shipping" id="shipping-215" value="215" checked data-default="checked">
+            <label for="shipping-215">215円</label>
+            <input type="radio" name="shipping" id="shipping-750" value="750">
+            <label for="shipping-750">750円</label>
           </div>
-          <div class="field">
-            <label for="packing">梱包費</label>
-            <div class="input-yen">
-              <input type="number" id="packing" inputmode="numeric" min="0" step="1" placeholder="例：50" data-default="">
-              <span>円</span>
-            </div>
-          </div>
+          <p class="hint">発送する商品の大きさに合わせて選んでください。</p>
         </div>
-        <p class="hint">送料は発送方法や大きさで変わります。利用する配送サービスの最新料金を確認してください。</p>
 
         <div class="field">
           <label for="target">目標利益（この金額以上なら合格）</label>
           <div class="input-yen">
-            <input type="number" id="target" inputmode="numeric" min="0" step="1" value="500" data-default="500">
+            <input type="number" id="target" inputmode="numeric" min="0" step="1" value="2000" data-default="2000">
             <span>円</span>
           </div>
         </div>
@@ -78,7 +71,6 @@
           <div><dt>販売手数料（10％）</dt><dd id="r-fee">−0円</dd></div>
           <div><dt>仕入れ価格</dt><dd id="r-cost">−0円</dd></div>
           <div><dt>送料</dt><dd id="r-shipping">−0円</dd></div>
-          <div><dt>梱包費</dt><dd id="r-packing">−0円</dd></div>
         </dl>
         <div class="profit-total">
           <span>見込み利益</span>
@@ -92,8 +84,8 @@
 
       <!-- STEP2 チェック -->
       <section class="card">
-        <h2 class="card-title"><span class="step">STEP 2</span>5項目をチェック</h2>
-        <p class="hint">それぞれ「OK・わからない・NG」から選んでください。「？」を押すと説明が見られます。</p>
+        <h2 class="card-title"><span class="step">STEP 2</span>3つの確認ポイント</h2>
+        <p class="hint">それぞれ「はい・いいえ」から選んでください。「？」を押すと説明が見られます。</p>
 
         <div id="checks"></div>
       </section>
@@ -115,7 +107,7 @@
       <h2 class="card-title">⚠️ ご注意</h2>
       <ul>
         <li>このツールの判定は<strong>あくまで目安</strong>です。販売できることや利益が出ることを<strong>保証するものではありません</strong>。</li>
-        <li>販売手数料は10％で計算しています。実際の手数料・送料・販売価格は、ご利用のサービスや時期によって変わる場合があります。</li>
+        <li>販売手数料は10％で計算しています（梱包費は含みません）。実際の手数料・送料・販売価格は、ご利用のサービスや時期によって変わる場合があります。</li>
         <li>最終的な仕入れの判断は、ご自身の責任で行ってください。</li>
         <li>入力した内容はお使いの端末の中だけで計算され、外部に送信・保存されることはありません。</li>
       </ul>
@@ -123,7 +115,7 @@
   </main>
 
   <footer class="footer">
-    <p>© 550円せどりのイカリ</p>
+    <p>© 500円せどりのいかり</p>
   </footer>
 
   <script src="script.js"></script>
