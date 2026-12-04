@@ -8,23 +8,28 @@
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b5394">
+  <meta name="theme-color" content="#2f5d84">
   <title>仕入れ判断ツール｜500円せどりのいかり</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="topbar" aria-hidden="true"></div>
+
   <header class="header">
-    <p class="header-sub">500円せどりのいかり 公式LINE登録者さま専用</p>
-    <h1 class="header-title">⚓ 仕入れ判断ツール</h1>
-    <p class="header-lead">金額を入れて、3つの確認ポイントに答えるだけ。<br>仕入れるかどうかの目安がすぐわかります。</p>
+    <p class="eyebrow">公式LINE登録者さま専用</p>
+    <h1 class="header-title">仕入れ判断ツール</h1>
+    <p class="header-sub">500円せどりのいかりです！</p>
+    <h2 class="sub-heading">このツールでできること</h2>
+    <p class="header-lead">金額を入れて、3つの確認ポイントに答えるだけ。仕入れるかどうかの目安がすぐにわかります。</p>
   </header>
 
   <main class="container">
     <form id="tool" novalidate autocomplete="off" onsubmit="return false;">
 
-      <!-- STEP1 金額 -->
-      <section class="card">
-        <h2 class="card-title"><span class="step">STEP 1</span>金額を入力</h2>
+      <!-- 01 金額 -->
+      <section class="section">
+        <p class="eyebrow">01 / 金額</p>
+        <h2 class="section-title">金額を入力</h2>
 
         <div class="field">
           <label for="cost">仕入れ価格（税込）</label>
@@ -63,9 +68,11 @@
         </div>
       </section>
 
-      <!-- 利益表示 -->
-      <section class="card profit-card" aria-live="polite">
-        <h2 class="card-title">💰 利益の計算結果</h2>
+      <!-- 02 利益 -->
+      <section class="section profit-card" aria-live="polite">
+        <p class="eyebrow">02 / 利益</p>
+        <h2 class="section-title">利益の計算結果</h2>
+        <p class="lead-blue">販売価格が、そのまま<br>もうけになるわけではありません。</p>
         <dl class="breakdown">
           <div><dt>予想販売価格</dt><dd id="r-price">0円</dd></div>
           <div><dt>販売手数料（10％）</dt><dd id="r-fee">−0円</dd></div>
@@ -82,40 +89,44 @@
         </div>
       </section>
 
-      <!-- STEP2 チェック -->
-      <section class="card">
-        <h2 class="card-title"><span class="step">STEP 2</span>3つの確認ポイント</h2>
+      <!-- 03 チェック -->
+      <section class="section">
+        <p class="eyebrow">03 / 確認</p>
+        <h2 class="section-title">3つの確認ポイント</h2>
         <p class="hint">それぞれ「はい・いいえ」から選んでください。「？」を押すと説明が見られます。</p>
 
         <div id="checks"></div>
       </section>
 
-      <!-- 判定 -->
-      <section class="card result-card" id="result" aria-live="polite">
-        <h2 class="card-title">📋 判定結果</h2>
+      <!-- 04 判定 -->
+      <section class="section result-card" id="result" aria-live="polite">
+        <p class="eyebrow">04 / 判定</p>
+        <h2 class="section-title">判定結果</h2>
         <div class="verdict verdict-wait" id="verdict">
-          <span class="verdict-icon" id="verdict-icon">✍️</span>
+          <span class="verdict-icon" id="verdict-icon">判定前</span>
           <span class="verdict-label" id="verdict-label">入力してください</span>
         </div>
         <ul class="reasons" id="reasons"></ul>
       </section>
 
-      <button type="button" class="btn-reset" id="reset">🔄 入力内容をリセット</button>
+      <button type="button" class="btn-reset" id="reset">入力内容をリセット</button>
     </form>
 
-    <section class="card notice">
-      <h2 class="card-title">⚠️ ご注意</h2>
+    <section class="section notice">
+      <p class="eyebrow">注意事項</p>
+      <h2 class="section-title">ご注意</h2>
       <ul>
         <li>このツールの判定は<strong>あくまで目安</strong>です。販売できることや利益が出ることを<strong>保証するものではありません</strong>。</li>
         <li>販売手数料は10％で計算しています（梱包費は含みません）。実際の手数料・送料・販売価格は、ご利用のサービスや時期によって変わる場合があります。</li>
         <li>最終的な仕入れの判断は、ご自身の責任で行ってください。</li>
-        <li>入力した内容はお使いの端末の中だけで計算され、外部に送信・保存されることはありません。</li>
       </ul>
+      <p class="note">入力した内容はお使いの端末の中だけで計算され、外部に送信・保存されることはありません。</p>
     </section>
   </main>
 
   <footer class="footer">
-    <p>© 500円せどりのいかり</p>
+    <span>いかり / 500円せどり</span>
+    <span>© 500円せどりのいかり</span>
   </footer>
 
   <script src="script.js"></script>

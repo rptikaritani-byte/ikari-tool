@@ -163,9 +163,9 @@
   }
 
   var VERDICTS = {
-    wait:  { cls: 'verdict-wait',  icon: '✍️', label: '入力してください' },
-    buy:   { cls: 'verdict-buy',   icon: '✅', label: '仕入れ候補／基準クリア' },
-    check: { cls: 'verdict-check', icon: '⚠️', label: '要確認／仕入れ基準未達' }
+    wait:  { cls: 'verdict-wait',  icon: '判定前', label: '入力してください' },
+    buy:   { cls: 'verdict-buy',   icon: '判定の目安', label: '仕入れ候補／基準クリア' },
+    check: { cls: 'verdict-check', icon: '判定の目安', label: '要確認／仕入れ基準未達' }
   };
 
   function update() {
