@@ -8,19 +8,23 @@
         content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#2f5d84">
+  <meta name="theme-color" content="#111111">
   <title>仕入れ判断ツール｜500円せどりのいかり</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="topbar" aria-hidden="true"></div>
+  <div class="topbar">
+    <span>500円せどりのいかり</span>
+    <span class="topbar-right">仕入れ判断ツール</span>
+  </div>
 
   <header class="header">
-    <p class="eyebrow">公式LINE登録者さま専用</p>
-    <h1 class="header-title">仕入れ判断ツール</h1>
-    <p class="header-sub">500円せどりのいかりです！</p>
-    <h2 class="sub-heading">このツールでできること</h2>
-    <p class="header-lead">金額を入れて、3つの確認ポイントに答えるだけ。仕入れるかどうかの目安がすぐにわかります。</p>
+    <p class="pill pill-black">公式LINE登録者さま専用</p>
+    <h1 class="header-title">
+      <span class="title-big"><span class="red">500</span>円せどり</span>
+      <span class="title-box">仕入れ判断ツール</span>
+    </h1>
+    <p class="header-lead">金額を入れて、3つの確認ポイントに答えるだけ。<br>仕入れるかどうかの目安がすぐにわかります。</p>
   </header>
 
   <main class="container">
@@ -28,7 +32,7 @@
 
       <!-- 01 金額 -->
       <section class="section">
-        <p class="eyebrow">01 / 金額</p>
+        <p class="pill">01 金額</p>
         <h2 class="section-title">金額を入力</h2>
 
         <div class="field">
@@ -70,9 +74,9 @@
 
       <!-- 02 利益 -->
       <section class="section profit-card" aria-live="polite">
-        <p class="eyebrow">02 / 利益</p>
+        <p class="pill">02 利益</p>
         <h2 class="section-title">利益の計算結果</h2>
-        <p class="lead-blue">販売価格が、そのまま<br>もうけになるわけではありません。</p>
+        <p class="lead"><span class="marker">売れた値段が、そのまま</span><br><span class="marker">もうけになるわけではありません。</span></p>
         <dl class="breakdown">
           <div><dt>予想販売価格</dt><dd id="r-price">0円</dd></div>
           <div><dt>販売手数料（10％）</dt><dd id="r-fee">−0円</dd></div>
@@ -91,7 +95,7 @@
 
       <!-- 03 チェック -->
       <section class="section">
-        <p class="eyebrow">03 / 確認</p>
+        <p class="pill">03 確認</p>
         <h2 class="section-title">3つの確認ポイント</h2>
         <p class="hint">それぞれ「はい・いいえ」から選んでください。「？」を押すと説明が見られます。</p>
 
@@ -100,7 +104,7 @@
 
       <!-- 04 判定 -->
       <section class="section result-card" id="result" aria-live="polite">
-        <p class="eyebrow">04 / 判定</p>
+        <p class="pill">04 判定</p>
         <h2 class="section-title">判定結果</h2>
         <div class="verdict verdict-wait" id="verdict">
           <span class="verdict-icon" id="verdict-icon">判定前</span>
@@ -113,7 +117,7 @@
     </form>
 
     <section class="section notice">
-      <p class="eyebrow">注意事項</p>
+      <p class="pill">注意事項</p>
       <h2 class="section-title">ご注意</h2>
       <ul>
         <li>このツールの判定は<strong>あくまで目安</strong>です。販売できることや利益が出ることを<strong>保証するものではありません</strong>。</li>
